@@ -11,7 +11,7 @@
 RootModule = 'assemblies/OCI.PSModules.Bds.dll'
 
 # Version number of this module.
-ModuleVersion = '150.0.0'
+ModuleVersion = '151.0.0'
 
 # Supported PSEditions
 CompatiblePSEditions = 'Core'
@@ -50,7 +50,7 @@ PowerShellVersion = '6.0'
 # ProcessorArchitecture = ''
 
 # Modules that must be imported into the global environment prior to importing this module
-RequiredModules = @(@{ModuleName = 'OCI.PSModules.Common'; GUID = 'b3061a0d-375b-4099-ae76-f92fb3cdcdae'; RequiredVersion = '150.0.0'; })
+RequiredModules = @(@{ModuleName = 'OCI.PSModules.Common'; GUID = 'b3061a0d-375b-4099-ae76-f92fb3cdcdae'; RequiredVersion = '151.0.0'; })
 
 # Assemblies that must be loaded prior to importing this module
 RequiredAssemblies = 'assemblies/OCI.DotNetSDK.Bds.dll'
@@ -120,7 +120,9 @@ CmdletsToExport = 'Add-OCIBdsAutoScalingConfiguration', 'Add-OCIBdsBlockStorage'
                'Invoke-OCIBdsTestBdsMetastoreConfiguration', 
                'Invoke-OCIBdsTestBdsObjectStorageConnection', 
                'Move-OCIBdsCapacityReservationCompartment', 
-               'Move-OCIBdsInstanceCompartment', 'Move-OCIBdsShape', 
+               'Move-OCIBdsInstanceCompartment', 
+               'Move-OCIBdsInstancesIntoCapacityReservation', 
+               'Move-OCIBdsInstancesOutOfCapacityReservation', 'Move-OCIBdsShape', 
                'New-OCIBdsApiKey', 'New-OCIBdsCapacityReport', 
                'New-OCIBdsCapacityReservation', 
                'New-OCIBdsCapacityReservationConfiguration', 

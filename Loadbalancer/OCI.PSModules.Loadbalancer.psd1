@@ -11,7 +11,7 @@
 RootModule = 'assemblies/OCI.PSModules.Loadbalancer.dll'
 
 # Version number of this module.
-ModuleVersion = '150.0.0'
+ModuleVersion = '151.0.0'
 
 # Supported PSEditions
 CompatiblePSEditions = 'Core'
@@ -50,7 +50,7 @@ PowerShellVersion = '6.0'
 # ProcessorArchitecture = ''
 
 # Modules that must be imported into the global environment prior to importing this module
-RequiredModules = @(@{ModuleName = 'OCI.PSModules.Common'; GUID = 'b3061a0d-375b-4099-ae76-f92fb3cdcdae'; RequiredVersion = '150.0.0'; })
+RequiredModules = @(@{ModuleName = 'OCI.PSModules.Common'; GUID = 'b3061a0d-375b-4099-ae76-f92fb3cdcdae'; RequiredVersion = '151.0.0'; })
 
 # Assemblies that must be loaded prior to importing this module
 RequiredAssemblies = 'assemblies/OCI.DotNetSDK.Loadbalancer.dll'
@@ -79,7 +79,7 @@ CmdletsToExport = 'Get-OCILoadbalancer', 'Get-OCILoadbalancerBackend',
                'Get-OCILoadbalancerCertificatesList', 'Get-OCILoadbalancerHealth', 
                'Get-OCILoadbalancerHealthChecker', 
                'Get-OCILoadbalancerHealthsList', 'Get-OCILoadbalancerHostname', 
-               'Get-OCILoadbalancerHostnamesList', 
+               'Get-OCILoadbalancerHostnamesList', 'Get-OCILoadbalancerIcmpConfig', 
                'Get-OCILoadbalancerListenerRulesList', 
                'Get-OCILoadbalancerPathRouteSet', 
                'Get-OCILoadbalancerPathRouteSetsList', 
@@ -107,7 +107,9 @@ CmdletsToExport = 'Get-OCILoadbalancer', 'Get-OCILoadbalancerBackend',
                'Remove-OCILoadbalancerSSLCipherSuite', 'Update-OCILoadbalancer', 
                'Update-OCILoadbalancerBackend', 'Update-OCILoadbalancerBackendSet', 
                'Update-OCILoadbalancerHealthChecker', 
-               'Update-OCILoadbalancerHostname', 'Update-OCILoadbalancerListener', 
+               'Update-OCILoadbalancerHostname', 
+               'Update-OCILoadbalancerIcmpConfig', 
+               'Update-OCILoadbalancerListener', 
                'Update-OCILoadbalancerNetworkSecurityGroups', 
                'Update-OCILoadbalancerPathRouteSet', 
                'Update-OCILoadbalancerRoutingPolicy', 
