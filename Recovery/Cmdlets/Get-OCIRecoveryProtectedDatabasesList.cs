@@ -39,6 +39,12 @@ namespace Oci.RecoveryService.Cmdlets
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The recovery service subnet OCID.")]
         public string RecoveryServiceSubnetId { get; set; }
 
+        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"A filter to return only the resources that match the specified health.")]
+        public System.Nullable<Oci.RecoveryService.Models.Health> Health { get; set; }
+
+        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.")]
+        public System.Nullable<bool> IsRedoLogsEnabled { get; set; }
+
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"Filter for cloud location of protected database.")]
         public System.Nullable<Oci.RecoveryService.Models.BackupCloudLocation> BackupCloudLocation { get; set; }
 
@@ -75,6 +81,8 @@ namespace Oci.RecoveryService.Cmdlets
                     Id = Id,
                     ProtectionPolicyId = ProtectionPolicyId,
                     RecoveryServiceSubnetId = RecoveryServiceSubnetId,
+                    Health = Health,
+                    IsRedoLogsEnabled = IsRedoLogsEnabled,
                     BackupCloudLocation = BackupCloudLocation,
                     Limit = Limit,
                     Page = Page,

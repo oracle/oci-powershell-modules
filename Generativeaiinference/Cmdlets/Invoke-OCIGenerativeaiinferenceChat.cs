@@ -29,6 +29,9 @@ namespace Oci.GenerativeaiinferenceService.Cmdlets
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The client request ID for tracing.")]
         public string OpcRequestId { get; set; }
 
+        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"Optional JSON metadata used to select a Guardrails system version, for example `{""guardrailVersion"":""1.1.2""}`.")]
+        public string OpcGuardrailMetadata { get; set; }
+
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The http completion option to use for this request. Use ResponseHeadersRead for streams; Default is ResponseContentRead")]
         public HttpCompletionOption HttpCompletionOption { get; set; }
 
@@ -43,7 +46,8 @@ namespace Oci.GenerativeaiinferenceService.Cmdlets
                 {
                     ChatDetails = ChatDetails,
                     OpcRetryToken = OpcRetryToken,
-                    OpcRequestId = OpcRequestId
+                    OpcRequestId = OpcRequestId,
+                    OpcGuardrailMetadata = OpcGuardrailMetadata
                 };
 
                 response = client.Chat(request, completionOption: HttpCompletionOption).GetAwaiter().GetResult();

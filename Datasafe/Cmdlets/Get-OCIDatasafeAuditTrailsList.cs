@@ -42,6 +42,9 @@ namespace Oci.DatasafeService.Cmdlets
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"A filter to return the target database group that matches the specified OCID.")]
         public string TargetDatabaseGroupId { get; set; }
 
+        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"An optional filter to return audit trails for the specified target type.")]
+        public System.Nullable<Oci.DatasafeService.Models.AuditTrail.TargetTypeEnum> TargetType { get; set; }
+
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"For list pagination. The maximum number of items to return per page in a paginated ""List"" call. For details about how pagination works, see [List Pagination](https://docs.cloud.oracle.com/en-us/iaas/Content/API/Concepts/usingapi.htm#nine).", ParameterSetName = LimitSet)]
         public System.Nullable<int> Limit { get; set; }
 
@@ -82,6 +85,7 @@ namespace Oci.DatasafeService.Cmdlets
                     DisplayName = DisplayName,
                     TargetId = TargetId,
                     TargetDatabaseGroupId = TargetDatabaseGroupId,
+                    TargetType = TargetType,
                     Limit = Limit,
                     Page = Page,
                     LifecycleState = LifecycleState,
