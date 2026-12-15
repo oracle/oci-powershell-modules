@@ -15,12 +15,12 @@ using Oci.Common.Model;
 
 namespace Oci.CapacitymanagementService.Cmdlets
 {
-    [Cmdlet("Get", "OCICapacitymanagementInternalOccmDemandSignalCatalog")]
-    [OutputType(new System.Type[] { typeof(Oci.CapacitymanagementService.Models.OccmDemandSignalCatalog), typeof(Oci.CapacitymanagementService.Responses.GetInternalOccmDemandSignalCatalogResponse) })]
-    public class GetOCICapacitymanagementInternalOccmDemandSignalCatalog : OCIInternalDemandSignalCmdlet
+    [Cmdlet("Get", "OCICapacitymanagementOccmDemandSignalDeliveryFulfillment")]
+    [OutputType(new System.Type[] { typeof(Oci.CapacitymanagementService.Models.OccmDemandSignalDeliveryFulfillment), typeof(Oci.CapacitymanagementService.Responses.GetOccmDemandSignalDeliveryFulfillmentResponse) })]
+    public class GetOCICapacitymanagementOccmDemandSignalDeliveryFulfillment : OCIDemandSignalCmdlet
     {
-        [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true, HelpMessage = @"The OCID of the demand signal catalog.")]
-        public string OccmDemandSignalCatalogId { get; set; }
+        [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true, HelpMessage = @"The OCID of the demand signal delivery.")]
+        public string OccmDemandSignalDeliveryId { get; set; }
 
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The client request ID for tracing. The only valid characters for request IDs are letters, numbers, underscore, and dash.")]
         public string OpcRequestId { get; set; }
@@ -28,18 +28,18 @@ namespace Oci.CapacitymanagementService.Cmdlets
         protected override void ProcessRecord()
         {
             base.ProcessRecord();
-            GetInternalOccmDemandSignalCatalogRequest request;
+            GetOccmDemandSignalDeliveryFulfillmentRequest request;
 
             try
             {
-                request = new GetInternalOccmDemandSignalCatalogRequest
+                request = new GetOccmDemandSignalDeliveryFulfillmentRequest
                 {
-                    OccmDemandSignalCatalogId = OccmDemandSignalCatalogId,
+                    OccmDemandSignalDeliveryId = OccmDemandSignalDeliveryId,
                     OpcRequestId = OpcRequestId
                 };
 
-                response = client.GetInternalOccmDemandSignalCatalog(request).GetAwaiter().GetResult();
-                WriteOutput(response, response.OccmDemandSignalCatalog);
+                response = client.GetOccmDemandSignalDeliveryFulfillment(request).GetAwaiter().GetResult();
+                WriteOutput(response, response.OccmDemandSignalDeliveryFulfillment);
                 FinishProcessing(response);
             }
             catch (OciException ex)
@@ -58,6 +58,6 @@ namespace Oci.CapacitymanagementService.Cmdlets
             TerminatingErrorDuringExecution(new OperationCanceledException("Cmdlet execution interrupted"));
         }
 
-        private GetInternalOccmDemandSignalCatalogResponse response;
+        private GetOccmDemandSignalDeliveryFulfillmentResponse response;
     }
 }

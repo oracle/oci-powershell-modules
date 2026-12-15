@@ -17,30 +17,21 @@ using Oci.Common.Model;
 
 namespace Oci.CapacitymanagementService.Cmdlets
 {
-    [Cmdlet("Get", "OCICapacitymanagementOccCapacityRequestsInternalList")]
-    [OutputType(new System.Type[] { typeof(Oci.CapacitymanagementService.Models.OccCapacityRequestCollection), typeof(Oci.CapacitymanagementService.Responses.ListOccCapacityRequestsInternalResponse) })]
-    public class GetOCICapacitymanagementOccCapacityRequestsInternalList : OCICapacityManagementCmdlet
+    [Cmdlet("Get", "OCICapacitymanagementOccmDemandSignalNotificationConfsList")]
+    [OutputType(new System.Type[] { typeof(Oci.CapacitymanagementService.Models.OccmDemandSignalNotificationConfCollection), typeof(Oci.CapacitymanagementService.Responses.ListOccmDemandSignalNotificationConfsResponse) })]
+    public class GetOCICapacitymanagementOccmDemandSignalNotificationConfsList : OCIDemandSignalCmdlet
     {
         [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true, HelpMessage = @"The ocid of the compartment or tenancy in which resources are to be listed. This will also be used for authorization purposes.")]
         public string CompartmentId { get; set; }
 
-        [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true, HelpMessage = @"The customer group ocid by which we would filter the list.")]
-        public string OccCustomerGroupId { get; set; }
+        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"Filter notification configurations by the notification topic OCID.")]
+        public string TopicId { get; set; }
 
-        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"A filter to return the list of capacity requests based on the OCID of the availability catalog against which they were created.")]
-        public string OccAvailabilityCatalogId { get; set; }
+        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"Filter notification configurations by the notification type.")]
+        public System.Nullable<Oci.CapacitymanagementService.Models.OccmDemandSignalNotificationConf.NotificationTypeEnum> NotificationType { get; set; }
 
-        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The namespace by which we would filter the list.")]
-        public System.Nullable<Oci.CapacitymanagementService.Models.Namespace> Namespace { get; set; }
-
-        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"A filter to return only the resources that match the entire display name. The match is not case sensitive.")]
-        public string DisplayName { get; set; }
-
-        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"A filter to return only the resources that match the request type. The match is not case sensitive.")]
-        public System.Nullable<Oci.CapacitymanagementService.Models.OccCapacityRequest.RequestTypeEnum> RequestType { get; set; }
-
-        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"A filter to return the list of capacity requests based on the OCID of the capacity request. This is done for the users who have INSPECT permission on the resource but do not have READ permission.")]
-        public string Id { get; set; }
+        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"Filter notification configurations by lifecycle state. When omitted, return configurations in all lifecycle states.")]
+        public System.Nullable<Oci.CapacitymanagementService.Models.OccmDemandSignalNotificationConf.LifecycleStateEnum> LifecycleState { get; set; }
 
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The maximum number of items to return.", ParameterSetName = LimitSet)]
         public System.Nullable<int> Limit { get; set; }
@@ -54,8 +45,8 @@ namespace Oci.CapacitymanagementService.Cmdlets
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The sort order to use, either 'ASC' or 'DESC'.")]
         public System.Nullable<Oci.CapacitymanagementService.Models.SortOrder> SortOrder { get; set; }
 
-        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The field to sort by. Only one sort order may be provided. The default order for display name is ascending. The default order for time created is reverse chronological order(latest date at the top).")]
-        public System.Nullable<Oci.CapacitymanagementService.Requests.ListOccCapacityRequestsInternalRequest.SortByEnum> SortBy { get; set; }
+        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The field to sort by. Defaults to timeCreated. The default sort order for either timestamp is DESC, newest first.")]
+        public System.Nullable<Oci.CapacitymanagementService.Requests.ListOccmDemandSignalNotificationConfsRequest.SortByEnum> SortBy { get; set; }
 
         [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true, HelpMessage = @"Fetches all pages of results.", ParameterSetName = AllPageSet)]
         public SwitchParameter All { get; set; }
@@ -63,30 +54,27 @@ namespace Oci.CapacitymanagementService.Cmdlets
         protected override void ProcessRecord()
         {
             base.ProcessRecord();
-            ListOccCapacityRequestsInternalRequest request;
+            ListOccmDemandSignalNotificationConfsRequest request;
 
             try
             {
-                request = new ListOccCapacityRequestsInternalRequest
+                request = new ListOccmDemandSignalNotificationConfsRequest
                 {
                     CompartmentId = CompartmentId,
-                    OccCustomerGroupId = OccCustomerGroupId,
-                    OccAvailabilityCatalogId = OccAvailabilityCatalogId,
-                    Namespace = Namespace,
-                    DisplayName = DisplayName,
-                    RequestType = RequestType,
-                    Id = Id,
+                    TopicId = TopicId,
+                    NotificationType = NotificationType,
+                    LifecycleState = LifecycleState,
                     Limit = Limit,
                     Page = Page,
                     OpcRequestId = OpcRequestId,
                     SortOrder = SortOrder,
                     SortBy = SortBy
                 };
-                IEnumerable<ListOccCapacityRequestsInternalResponse> responses = GetRequestDelegate().Invoke(request);
+                IEnumerable<ListOccmDemandSignalNotificationConfsResponse> responses = GetRequestDelegate().Invoke(request);
                 foreach (var item in responses)
                 {
                     response = item;
-                    WriteOutput(response, response.OccCapacityRequestCollection, true);
+                    WriteOutput(response, response.OccmDemandSignalNotificationConfCollection, true);
                 }
                 if(!ParameterSetName.Equals(AllPageSet) && !ParameterSetName.Equals(LimitSet) && response.OpcNextPage != null)
                 {
@@ -112,16 +100,16 @@ namespace Oci.CapacitymanagementService.Cmdlets
 
         private RequestDelegate GetRequestDelegate()
         {
-            IEnumerable<ListOccCapacityRequestsInternalResponse> DefaultRequest(ListOccCapacityRequestsInternalRequest request) => Enumerable.Repeat(client.ListOccCapacityRequestsInternal(request).GetAwaiter().GetResult(), 1);
+            IEnumerable<ListOccmDemandSignalNotificationConfsResponse> DefaultRequest(ListOccmDemandSignalNotificationConfsRequest request) => Enumerable.Repeat(client.ListOccmDemandSignalNotificationConfs(request).GetAwaiter().GetResult(), 1);
             if (ParameterSetName.Equals(AllPageSet))
             {
-                return req => client.Paginators.ListOccCapacityRequestsInternalResponseEnumerator(req);
+                return req => client.Paginators.ListOccmDemandSignalNotificationConfsResponseEnumerator(req);
             }
             return DefaultRequest;
         }
 
-        private ListOccCapacityRequestsInternalResponse response;
-        private delegate IEnumerable<ListOccCapacityRequestsInternalResponse> RequestDelegate(ListOccCapacityRequestsInternalRequest request);
+        private ListOccmDemandSignalNotificationConfsResponse response;
+        private delegate IEnumerable<ListOccmDemandSignalNotificationConfsResponse> RequestDelegate(ListOccmDemandSignalNotificationConfsRequest request);
         private const string AllPageSet = "AllPages";
         private const string LimitSet = "Limit";
     }

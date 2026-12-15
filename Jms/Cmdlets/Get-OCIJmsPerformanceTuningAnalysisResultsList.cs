@@ -42,6 +42,9 @@ namespace Oci.JmsService.Cmdlets
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The end of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).")]
         public System.Nullable<System.DateTime> TimeEnd { get; set; }
 
+        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The [OCID](https://docs.oracle.com/Content/General/Concepts/identifiers.htm) of the work request.")]
+        public string WorkRequestId { get; set; }
+
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The maximum number of items to return.", ParameterSetName = LimitSet)]
         public System.Nullable<int> Limit { get; set; }
 
@@ -76,6 +79,7 @@ namespace Oci.JmsService.Cmdlets
                     HostName = HostName,
                     TimeStart = TimeStart,
                     TimeEnd = TimeEnd,
+                    WorkRequestId = WorkRequestId,
                     Limit = Limit,
                     Page = Page,
                     SortOrder = SortOrder,

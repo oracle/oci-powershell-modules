@@ -43,6 +43,9 @@ namespace Oci.JmsService.Cmdlets
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The deployed application name.")]
         public string ApplicationName { get; set; }
 
+        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"Filter results with labels containing the given value. Multiple values are OR-ed.")]
+        public System.Collections.Generic.List<string> LabelsContains { get; set; }
+
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"Filter the list with application source path contains the given value.")]
         public string ApplicationSourcePathContains { get; set; }
 
@@ -87,6 +90,7 @@ namespace Oci.JmsService.Cmdlets
                     ApplicationKey = ApplicationKey,
                     ApplicationNameContains = ApplicationNameContains,
                     ApplicationName = ApplicationName,
+                    LabelsContains = LabelsContains,
                     ApplicationSourcePathContains = ApplicationSourcePathContains,
                     LibraryKey = LibraryKey,
                     TimeStart = TimeStart,
