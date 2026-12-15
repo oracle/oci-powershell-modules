@@ -15,15 +15,21 @@ using Oci.Common.Model;
 
 namespace Oci.CapacitymanagementService.Cmdlets
 {
-    [Cmdlet("New", "OCICapacitymanagementInternalOccmDemandSignalDelivery")]
-    [OutputType(new System.Type[] { typeof(Oci.CapacitymanagementService.Models.InternalOccmDemandSignalDelivery), typeof(Oci.CapacitymanagementService.Responses.CreateInternalOccmDemandSignalDeliveryResponse) })]
-    public class NewOCICapacitymanagementInternalOccmDemandSignalDelivery : OCIInternalDemandSignalCmdlet
+    [Cmdlet("Invoke", "OCICapacitymanagementRequestOccmCapacityMove")]
+    [OutputType(new System.Type[] { typeof(Oci.CapacitymanagementService.Models.OccmCapacityMoveRequest), typeof(Oci.CapacitymanagementService.Responses.RequestOccmCapacityMoveResponse) })]
+    public class InvokeOCICapacitymanagementRequestOccmCapacityMove : OCIDemandSignalCmdlet
     {
-        [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true, HelpMessage = @"The request details for creating an occm demand signal delivery resource.")]
-        public CreateInternalOccmDemandSignalDeliveryDetails CreateInternalOccmDemandSignalDeliveryDetails { get; set; }
+        [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true, HelpMessage = @"The OCID of the demand signal item.")]
+        public string OccmDemandSignalItemId { get; set; }
+
+        [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true, HelpMessage = @"The positive quantity requested from this item.")]
+        public RequestOccmCapacityMoveDetails RequestOccmCapacityMoveDetails { get; set; }
 
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of executing that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and purged from the system, then a retry of the original creation request might be rejected.")]
         public string OpcRetryToken { get; set; }
+
+        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"Optional strong ETag from GetOccmDemandSignalItem covering the unchanged demand signal item representation. This ETag does not represent fulfillment availability. A stale new submission fails with NoEtagMatch. Revalidate current eligible holding quantity and protected claims atomically at admission, whether or not this header is supplied. Resolve equivalent retry identity before applying a new admission precondition, with current authorization rechecked.")]
+        public string IfMatch { get; set; }
 
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The client request ID for tracing. The only valid characters for request IDs are letters, numbers, underscore, and dash.")]
         public string OpcRequestId { get; set; }
@@ -31,19 +37,21 @@ namespace Oci.CapacitymanagementService.Cmdlets
         protected override void ProcessRecord()
         {
             base.ProcessRecord();
-            CreateInternalOccmDemandSignalDeliveryRequest request;
+            RequestOccmCapacityMoveRequest request;
 
             try
             {
-                request = new CreateInternalOccmDemandSignalDeliveryRequest
+                request = new RequestOccmCapacityMoveRequest
                 {
-                    CreateInternalOccmDemandSignalDeliveryDetails = CreateInternalOccmDemandSignalDeliveryDetails,
+                    OccmDemandSignalItemId = OccmDemandSignalItemId,
+                    RequestOccmCapacityMoveDetails = RequestOccmCapacityMoveDetails,
                     OpcRetryToken = OpcRetryToken,
+                    IfMatch = IfMatch,
                     OpcRequestId = OpcRequestId
                 };
 
-                response = client.CreateInternalOccmDemandSignalDelivery(request).GetAwaiter().GetResult();
-                WriteOutput(response, response.InternalOccmDemandSignalDelivery);
+                response = client.RequestOccmCapacityMove(request).GetAwaiter().GetResult();
+                WriteOutput(response, response.OccmCapacityMoveRequest);
                 FinishProcessing(response);
             }
             catch (OciException ex)
@@ -62,6 +70,6 @@ namespace Oci.CapacitymanagementService.Cmdlets
             TerminatingErrorDuringExecution(new OperationCanceledException("Cmdlet execution interrupted"));
         }
 
-        private CreateInternalOccmDemandSignalDeliveryResponse response;
+        private RequestOccmCapacityMoveResponse response;
     }
 }

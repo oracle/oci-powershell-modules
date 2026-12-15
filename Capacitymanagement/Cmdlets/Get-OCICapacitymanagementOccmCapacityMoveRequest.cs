@@ -16,14 +16,14 @@ using Oci.Common.Waiters;
 
 namespace Oci.CapacitymanagementService.Cmdlets
 {
-    [Cmdlet("Get", "OCICapacitymanagementInternalOccmDemandSignalDelivery", DefaultParameterSetName = Default)]
-    [OutputType(new System.Type[] { typeof(Oci.CapacitymanagementService.Models.InternalOccmDemandSignalDelivery), typeof(Oci.CapacitymanagementService.Responses.GetInternalOccmDemandSignalDeliveryResponse) })]
-    public class GetOCICapacitymanagementInternalOccmDemandSignalDelivery : OCIInternalDemandSignalCmdlet
+    [Cmdlet("Get", "OCICapacitymanagementOccmCapacityMoveRequest", DefaultParameterSetName = Default)]
+    [OutputType(new System.Type[] { typeof(Oci.CapacitymanagementService.Models.OccmCapacityMoveRequest), typeof(Oci.CapacitymanagementService.Responses.GetOccmCapacityMoveRequestResponse) })]
+    public class GetOCICapacitymanagementOccmCapacityMoveRequest : OCIDemandSignalCmdlet
     {
         
-        [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true, HelpMessage = @"The OCID of the demand signal delivery.", ParameterSetName = LifecycleStateParamSet)]
-        [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true, HelpMessage = @"The OCID of the demand signal delivery.", ParameterSetName = Default)]
-        public string OccmDemandSignalDeliveryId { get; set; }
+        [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true, HelpMessage = @"The identifier of the saved capacity movement request.", ParameterSetName = LifecycleStateParamSet)]
+        [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true, HelpMessage = @"The identifier of the saved capacity movement request.", ParameterSetName = Default)]
+        public string OccmCapacityMoveRequestId { get; set; }
 
         
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The client request ID for tracing. The only valid characters for request IDs are letters, numbers, underscore, and dash.", ParameterSetName = LifecycleStateParamSet)]
@@ -31,7 +31,7 @@ namespace Oci.CapacitymanagementService.Cmdlets
         public string OpcRequestId { get; set; }
 
         [Parameter(Mandatory = true, HelpMessage = @"This operation creates, modifies or deletes a resource that has a defined lifecycle state. Specify this option to perform the action and then wait until the resource reaches a given lifecycle state. Multiple states can be specified, returning on the first state.", ParameterSetName = LifecycleStateParamSet)]
-        public Oci.CapacitymanagementService.Models.InternalOccmDemandSignalDelivery.LifecycleStateEnum[] WaitForLifecycleState { get; set; }
+        public Oci.CapacitymanagementService.Models.OccmCapacityMoveRequest.LifecycleStateEnum[] WaitForLifecycleState { get; set; }
 
         [Parameter(Mandatory = false, HelpMessage = @"Check every WaitIntervalSeconds to see whether the resource has reached a desired state.", ParameterSetName = LifecycleStateParamSet)]
         public int WaitIntervalSeconds { get; set; } = WAIT_INTERVAL_SECONDS;
@@ -42,13 +42,13 @@ namespace Oci.CapacitymanagementService.Cmdlets
         protected override void ProcessRecord()
         {
             base.ProcessRecord();
-            GetInternalOccmDemandSignalDeliveryRequest request;
+            GetOccmCapacityMoveRequestRequest request;
 
             try
             {
-                request = new GetInternalOccmDemandSignalDeliveryRequest
+                request = new GetOccmCapacityMoveRequestRequest
                 {
-                    OccmDemandSignalDeliveryId = OccmDemandSignalDeliveryId,
+                    OccmCapacityMoveRequestId = OccmCapacityMoveRequestId,
                     OpcRequestId = OpcRequestId
                 };
 
@@ -71,7 +71,7 @@ namespace Oci.CapacitymanagementService.Cmdlets
             TerminatingErrorDuringExecution(new OperationCanceledException("Cmdlet execution interrupted"));
         }
 
-        private void HandleOutput(GetInternalOccmDemandSignalDeliveryRequest request)
+        private void HandleOutput(GetOccmCapacityMoveRequestRequest request)
         {
             var waiterConfig = new WaiterConfiguration
             {
@@ -82,17 +82,17 @@ namespace Oci.CapacitymanagementService.Cmdlets
             switch (ParameterSetName)
             { 
                 case LifecycleStateParamSet:
-                    response = client.Waiters.ForInternalOccmDemandSignalDelivery(request, waiterConfig, WaitForLifecycleState).Execute();
+                    response = client.Waiters.ForOccmCapacityMoveRequest(request, waiterConfig, WaitForLifecycleState).Execute();
                     break;
 
                 case Default:
-                    response = client.GetInternalOccmDemandSignalDelivery(request).GetAwaiter().GetResult();
+                    response = client.GetOccmCapacityMoveRequest(request).GetAwaiter().GetResult();
                     break;
             }
-            WriteOutput(response, response.InternalOccmDemandSignalDelivery);
+            WriteOutput(response, response.OccmCapacityMoveRequest);
         }
 
-        private GetInternalOccmDemandSignalDeliveryResponse response;
+        private GetOccmCapacityMoveRequestResponse response;
         private const string LifecycleStateParamSet = "LifecycleStateParamSet";
         private const string Default = "Default";
     }

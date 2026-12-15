@@ -15,15 +15,12 @@ using Oci.Common.Model;
 
 namespace Oci.CapacitymanagementService.Cmdlets
 {
-    [Cmdlet("Update", "OCICapacitymanagementInternalOccCapacityRequest")]
-    [OutputType(new System.Type[] { typeof(Oci.CapacitymanagementService.Models.OccCapacityRequest), typeof(Oci.CapacitymanagementService.Responses.UpdateInternalOccCapacityRequestResponse) })]
-    public class UpdateOCICapacitymanagementInternalOccCapacityRequest : OCICapacityManagementCmdlet
+    [Cmdlet("Remove", "OCICapacitymanagementOccmDemandSignalNotificationConf", SupportsShouldProcess = true, ConfirmImpact = ConfirmImpact.High)]
+    [OutputType(new System.Type[] { typeof(void), typeof(Oci.CapacitymanagementService.Responses.DeleteOccmDemandSignalNotificationConfResponse) })]
+    public class RemoveOCICapacitymanagementOccmDemandSignalNotificationConf : OCIDemandSignalCmdlet
     {
-        [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true, HelpMessage = @"Request to update the properties of the capacity request.")]
-        public UpdateInternalOccCapacityRequestDetails UpdateInternalOccCapacityRequestDetails { get; set; }
-
-        [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true, HelpMessage = @"The OCID of the capacity request.")]
-        public string OccCapacityRequestId { get; set; }
+        [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true, HelpMessage = @"The OCID of the demand signal notification configuration.")]
+        public string OccmDemandSignalNotificationConfId { get; set; }
 
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.")]
         public string IfMatch { get; set; }
@@ -31,23 +28,31 @@ namespace Oci.CapacitymanagementService.Cmdlets
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The client request ID for tracing. The only valid characters for request IDs are letters, numbers, underscore, and dash.")]
         public string OpcRequestId { get; set; }
 
+        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = "Ignore confirmation and force the Cmdlet to complete action.")]
+        public SwitchParameter Force { get; set; }
+
         protected override void ProcessRecord()
         {
             base.ProcessRecord();
-            UpdateInternalOccCapacityRequestRequest request;
+
+            if (!ConfirmDelete("OCICapacitymanagementOccmDemandSignalNotificationConf", "Remove"))
+            {
+               return;
+            }
+
+            DeleteOccmDemandSignalNotificationConfRequest request;
 
             try
             {
-                request = new UpdateInternalOccCapacityRequestRequest
+                request = new DeleteOccmDemandSignalNotificationConfRequest
                 {
-                    UpdateInternalOccCapacityRequestDetails = UpdateInternalOccCapacityRequestDetails,
-                    OccCapacityRequestId = OccCapacityRequestId,
+                    OccmDemandSignalNotificationConfId = OccmDemandSignalNotificationConfId,
                     IfMatch = IfMatch,
                     OpcRequestId = OpcRequestId
                 };
 
-                response = client.UpdateInternalOccCapacityRequest(request).GetAwaiter().GetResult();
-                WriteOutput(response, response.OccCapacityRequest);
+                response = client.DeleteOccmDemandSignalNotificationConf(request).GetAwaiter().GetResult();
+                WriteOutput(response);
                 FinishProcessing(response);
             }
             catch (OciException ex)
@@ -66,6 +71,6 @@ namespace Oci.CapacitymanagementService.Cmdlets
             TerminatingErrorDuringExecution(new OperationCanceledException("Cmdlet execution interrupted"));
         }
 
-        private UpdateInternalOccCapacityRequestResponse response;
+        private DeleteOccmDemandSignalNotificationConfResponse response;
     }
 }

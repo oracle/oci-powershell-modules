@@ -15,15 +15,15 @@ using Oci.Common.Model;
 
 namespace Oci.CapacitymanagementService.Cmdlets
 {
-    [Cmdlet("Invoke", "OCICapacitymanagementPatchInternalOccCapacityRequest")]
-    [OutputType(new System.Type[] { typeof(Oci.CapacitymanagementService.Models.OccCapacityRequest), typeof(Oci.CapacitymanagementService.Responses.PatchInternalOccCapacityRequestResponse) })]
-    public class InvokeOCICapacitymanagementPatchInternalOccCapacityRequest : OCICapacityManagementCmdlet
+    [Cmdlet("Update", "OCICapacitymanagementOccmDemandSignalNotificationConf")]
+    [OutputType(new System.Type[] { typeof(Oci.CapacitymanagementService.Models.OccmDemandSignalNotificationConf), typeof(Oci.CapacitymanagementService.Responses.UpdateOccmDemandSignalNotificationConfResponse) })]
+    public class UpdateOCICapacitymanagementOccmDemandSignalNotificationConf : OCIDemandSignalCmdlet
     {
-        [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true, HelpMessage = @"Request to update the details of the capacity request.")]
-        public PatchOccCapacityRequestDetails PatchOccCapacityRequestDetails { get; set; }
+        [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true, HelpMessage = @"The request details for this PUT API to update the metadata for a given demand signal notification configuration.")]
+        public UpdateOccmDemandSignalNotificationConfDetails UpdateOccmDemandSignalNotificationConfDetails { get; set; }
 
-        [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true, HelpMessage = @"The OCID of the capacity request.")]
-        public string OccCapacityRequestId { get; set; }
+        [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true, HelpMessage = @"The OCID of the demand signal notification configuration.")]
+        public string OccmDemandSignalNotificationConfId { get; set; }
 
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.")]
         public string IfMatch { get; set; }
@@ -34,20 +34,20 @@ namespace Oci.CapacitymanagementService.Cmdlets
         protected override void ProcessRecord()
         {
             base.ProcessRecord();
-            PatchInternalOccCapacityRequestRequest request;
+            UpdateOccmDemandSignalNotificationConfRequest request;
 
             try
             {
-                request = new PatchInternalOccCapacityRequestRequest
+                request = new UpdateOccmDemandSignalNotificationConfRequest
                 {
-                    PatchOccCapacityRequestDetails = PatchOccCapacityRequestDetails,
-                    OccCapacityRequestId = OccCapacityRequestId,
+                    UpdateOccmDemandSignalNotificationConfDetails = UpdateOccmDemandSignalNotificationConfDetails,
+                    OccmDemandSignalNotificationConfId = OccmDemandSignalNotificationConfId,
                     IfMatch = IfMatch,
                     OpcRequestId = OpcRequestId
                 };
 
-                response = client.PatchInternalOccCapacityRequest(request).GetAwaiter().GetResult();
-                WriteOutput(response, response.OccCapacityRequest);
+                response = client.UpdateOccmDemandSignalNotificationConf(request).GetAwaiter().GetResult();
+                WriteOutput(response, response.OccmDemandSignalNotificationConf);
                 FinishProcessing(response);
             }
             catch (OciException ex)
@@ -66,6 +66,6 @@ namespace Oci.CapacitymanagementService.Cmdlets
             TerminatingErrorDuringExecution(new OperationCanceledException("Cmdlet execution interrupted"));
         }
 
-        private PatchInternalOccCapacityRequestResponse response;
+        private UpdateOccmDemandSignalNotificationConfResponse response;
     }
 }

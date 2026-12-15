@@ -11,7 +11,7 @@
 RootModule = 'assemblies/OCI.PSModules.Jms.dll'
 
 # Version number of this module.
-ModuleVersion = '151.0.0'
+ModuleVersion = '152.0.0'
 
 # Supported PSEditions
 CompatiblePSEditions = 'Core'
@@ -50,7 +50,7 @@ PowerShellVersion = '6.0'
 # ProcessorArchitecture = ''
 
 # Modules that must be imported into the global environment prior to importing this module
-RequiredModules = @(@{ModuleName = 'OCI.PSModules.Common'; GUID = 'b3061a0d-375b-4099-ae76-f92fb3cdcdae'; RequiredVersion = '151.0.0'; })
+RequiredModules = @(@{ModuleName = 'OCI.PSModules.Common'; GUID = 'b3061a0d-375b-4099-ae76-f92fb3cdcdae'; RequiredVersion = '152.0.0'; })
 
 # Assemblies that must be loaded prior to importing this module
 RequiredAssemblies = 'assemblies/OCI.DotNetSDK.Jms.dll'
@@ -72,9 +72,10 @@ FunctionsToExport = '*'
 
 # Cmdlets to export from this module, for best performance, do not use wildcards and do not delete the entry, use an empty array if there are no cmdlets to export.
 CmdletsToExport = 'Add-OCIJmsFleetInstallationSites', 'Disable-OCIJmsDrs', 
-               'Enable-OCIJmsDrs', 'Get-OCIJmsAgentInstallersList', 
-               'Get-OCIJmsAnnouncementsList', 'Get-OCIJmsBlocklistsList', 
-               'Get-OCIJmsContainersList', 'Get-OCIJmsCryptoAnalysisResult', 
+               'Enable-OCIJmsDrs', 'Export-OCIJmsLabels', 
+               'Get-OCIJmsAgentInstallersList', 'Get-OCIJmsAnnouncementsList', 
+               'Get-OCIJmsBlocklistsList', 'Get-OCIJmsContainersList', 
+               'Get-OCIJmsCryptoAnalysisResult', 
                'Get-OCIJmsCryptoAnalysisResultsList', 'Get-OCIJmsDrsFile', 
                'Get-OCIJmsDrsFilesList', 'Get-OCIJmsExportSetting', 
                'Get-OCIJmsExportStatus', 'Get-OCIJmsFleet', 
@@ -85,7 +86,8 @@ CmdletsToExport = 'Add-OCIJmsFleetInstallationSites', 'Disable-OCIJmsDrs',
                'Get-OCIJmsJavaFamily', 'Get-OCIJmsJavaMigrationAnalysisResult', 
                'Get-OCIJmsJavaMigrationAnalysisResultsList', 
                'Get-OCIJmsJavaRelease', 'Get-OCIJmsJavaReleasesList', 
-               'Get-OCIJmsJreUsageList', 'Get-OCIJmsLibraryApplicationUsageList', 
+               'Get-OCIJmsJreUsageList', 'Get-OCIJmsLabel', 'Get-OCIJmsLabelsList', 
+               'Get-OCIJmsLibraryApplicationUsageList', 
                'Get-OCIJmsLibraryManagedInstanceUsageList', 
                'Get-OCIJmsPerformanceTuningAnalysisResult', 
                'Get-OCIJmsPerformanceTuningAnalysisResultsList', 
@@ -97,6 +99,7 @@ CmdletsToExport = 'Add-OCIJmsFleetInstallationSites', 'Disable-OCIJmsDrs',
                'Get-OCIJmsUncorrelatedPackageUsageList', 'Get-OCIJmsWorkItemsList', 
                'Get-OCIJmsWorkRequest', 'Get-OCIJmsWorkRequestErrorsList', 
                'Get-OCIJmsWorkRequestLogsList', 'Get-OCIJmsWorkRequestsList', 
+               'Import-OCIJmsLabels', 'Invoke-OCIJmsAssignLabel', 
                'Invoke-OCIJmsRequestCryptoAnalyses', 
                'Invoke-OCIJmsRequestDeployedApplicationMigrationAnalyses', 
                'Invoke-OCIJmsRequestJavaMigrationAnalyses', 
@@ -117,21 +120,22 @@ CmdletsToExport = 'Add-OCIJmsFleetInstallationSites', 'Disable-OCIJmsDrs',
                'Invoke-OCIJmsSummarizeManagedInstanceUsage', 
                'Invoke-OCIJmsSummarizePluginErrors', 
                'Invoke-OCIJmsSummarizeResourceInventory', 
-               'Move-OCIJmsFleetCompartment', 'New-OCIJmsAgentDeployScript', 
+               'Invoke-OCIJmsUnassignLabel', 'Move-OCIJmsFleetCompartment', 
+               'New-OCIJmsAgentDeployScript', 
                'New-OCIJmsAgentInstallerConfiguration', 'New-OCIJmsBlocklist', 
-               'New-OCIJmsDrsFile', 'New-OCIJmsFleet', 
+               'New-OCIJmsDrsFile', 'New-OCIJmsFleet', 'New-OCIJmsLabel', 
                'New-OCIJmsLoadPipelineScript', 'New-OCIJmsPlugin', 
                'New-OCIJmsTaskSchedule', 'Remove-OCIJmsBlocklist', 
                'Remove-OCIJmsCryptoAnalysisResult', 'Remove-OCIJmsDrsFile', 
                'Remove-OCIJmsFleet', 'Remove-OCIJmsFleetInstallationSites', 
-               'Remove-OCIJmsJavaMigrationAnalysisResult', 
+               'Remove-OCIJmsJavaMigrationAnalysisResult', 'Remove-OCIJmsLabel', 
                'Remove-OCIJmsPerformanceTuningAnalysisResult', 
                'Remove-OCIJmsPlugin', 'Remove-OCIJmsTaskSchedule', 
                'Stop-OCIJmsWorkRequest', 'Update-OCIJmsDrsFile', 
                'Update-OCIJmsExportSetting', 'Update-OCIJmsFleet', 
                'Update-OCIJmsFleetAdvancedFeatureConfiguration', 
-               'Update-OCIJmsFleetAgentConfiguration', 'Update-OCIJmsPlugin', 
-               'Update-OCIJmsTaskSchedule'
+               'Update-OCIJmsFleetAgentConfiguration', 'Update-OCIJmsLabel', 
+               'Update-OCIJmsPlugin', 'Update-OCIJmsTaskSchedule'
 
 # Variables to export from this module
 VariablesToExport = '*'

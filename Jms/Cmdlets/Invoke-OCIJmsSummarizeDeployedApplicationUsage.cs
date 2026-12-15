@@ -43,6 +43,9 @@ namespace Oci.JmsService.Cmdlets
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The deployed application name.")]
         public string ApplicationName { get; set; }
 
+        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"Filter results with labels containing the given value. Multiple values are OR-ed.")]
+        public System.Collections.Generic.List<string> LabelsContains { get; set; }
+
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The start of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).")]
         public System.Nullable<System.DateTime> TimeStart { get; set; }
 
@@ -81,6 +84,7 @@ namespace Oci.JmsService.Cmdlets
                     ApplicationKey = ApplicationKey,
                     ApplicationNameContains = ApplicationNameContains,
                     ApplicationName = ApplicationName,
+                    LabelsContains = LabelsContains,
                     TimeStart = TimeStart,
                     TimeEnd = TimeEnd,
                     Limit = Limit,

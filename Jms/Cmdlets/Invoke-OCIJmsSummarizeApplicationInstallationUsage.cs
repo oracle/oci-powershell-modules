@@ -61,6 +61,9 @@ namespace Oci.JmsService.Cmdlets
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The operating system type.")]
         public System.Collections.Generic.List<Oci.JmsService.Models.OsFamily> OsFamily { get; set; }
 
+        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"Filter results with labels containing the given value. Multiple values are OR-ed.")]
+        public System.Collections.Generic.List<string> LabelsContains { get; set; }
+
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The start of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).")]
         public System.Nullable<System.DateTime> TimeStart { get; set; }
 
@@ -105,6 +108,7 @@ namespace Oci.JmsService.Cmdlets
                     LibraryKey = LibraryKey,
                     ManagedInstanceId = ManagedInstanceId,
                     OsFamily = OsFamily,
+                    LabelsContains = LabelsContains,
                     TimeStart = TimeStart,
                     TimeEnd = TimeEnd,
                     Limit = Limit,
