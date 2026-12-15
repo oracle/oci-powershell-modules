@@ -79,6 +79,9 @@ namespace Oci.JmsService.Cmdlets
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The library key.")]
         public string LibraryKey { get; set; }
 
+        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"Filter results with labels containing the given value. Multiple values are OR-ed.")]
+        public System.Collections.Generic.List<string> LabelsContains { get; set; }
+
         protected override void ProcessRecord()
         {
             base.ProcessRecord();
@@ -107,7 +110,8 @@ namespace Oci.JmsService.Cmdlets
                     OpcRequestId = OpcRequestId,
                     OsFamily = OsFamily,
                     DisplayNameContains = DisplayNameContains,
-                    LibraryKey = LibraryKey
+                    LibraryKey = LibraryKey,
+                    LabelsContains = LabelsContains
                 };
 
                 response = client.SummarizeApplicationUsage(request).GetAwaiter().GetResult();

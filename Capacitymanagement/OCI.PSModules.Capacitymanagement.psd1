@@ -11,7 +11,7 @@
 RootModule = 'assemblies/OCI.PSModules.Capacitymanagement.dll'
 
 # Version number of this module.
-ModuleVersion = '151.0.0'
+ModuleVersion = '152.0.0'
 
 # Supported PSEditions
 CompatiblePSEditions = 'Core'
@@ -50,7 +50,7 @@ PowerShellVersion = '6.0'
 # ProcessorArchitecture = ''
 
 # Modules that must be imported into the global environment prior to importing this module
-RequiredModules = @(@{ModuleName = 'OCI.PSModules.Common'; GUID = 'b3061a0d-375b-4099-ae76-f92fb3cdcdae'; RequiredVersion = '151.0.0'; })
+RequiredModules = @(@{ModuleName = 'OCI.PSModules.Common'; GUID = 'b3061a0d-375b-4099-ae76-f92fb3cdcdae'; RequiredVersion = '152.0.0'; })
 
 # Assemblies that must be loaded prior to importing this module
 RequiredAssemblies = 'assemblies/OCI.DotNetSDK.Capacitymanagement.dll'
@@ -71,63 +71,60 @@ RequiredAssemblies = 'assemblies/OCI.DotNetSDK.Capacitymanagement.dll'
 FunctionsToExport = '*'
 
 # Cmdlets to export from this module, for best performance, do not use wildcards and do not delete the entry, use an empty array if there are no cmdlets to export.
-CmdletsToExport = 'Get-OCICapacitymanagementInternalNamespaceOccOverviewsList', 
-               'Get-OCICapacitymanagementInternalOccHandoverResourceBlockDetailsList', 
-               'Get-OCICapacitymanagementInternalOccHandoverResourceBlocksList', 
-               'Get-OCICapacitymanagementInternalOccmDemandSignal', 
-               'Get-OCICapacitymanagementInternalOccmDemandSignalCatalog', 
-               'Get-OCICapacitymanagementInternalOccmDemandSignalCatalogResourcesList', 
-               'Get-OCICapacitymanagementInternalOccmDemandSignalCatalogsList', 
-               'Get-OCICapacitymanagementInternalOccmDemandSignalDeliveriesList', 
-               'Get-OCICapacitymanagementInternalOccmDemandSignalDelivery', 
-               'Get-OCICapacitymanagementInternalOccmDemandSignalItemsList', 
-               'Get-OCICapacitymanagementInternalOccmDemandSignalsList', 
-               'Get-OCICapacitymanagementOccAvailabilitiesList', 
+CmdletsToExport = 'Get-OCICapacitymanagementOccAvailabilitiesList', 
                'Get-OCICapacitymanagementOccAvailabilityCatalog', 
                'Get-OCICapacitymanagementOccAvailabilityCatalogContent', 
-               'Get-OCICapacitymanagementOccAvailabilityCatalogsInternalList', 
                'Get-OCICapacitymanagementOccAvailabilityCatalogsList', 
                'Get-OCICapacitymanagementOccCapacityRequest', 
-               'Get-OCICapacitymanagementOccCapacityRequestsInternalList', 
                'Get-OCICapacitymanagementOccCapacityRequestsList', 
                'Get-OCICapacitymanagementOccCustomerGroup', 
                'Get-OCICapacitymanagementOccCustomerGroupsList', 
                'Get-OCICapacitymanagementOccHandoverResourceBlockDetailsList', 
                'Get-OCICapacitymanagementOccHandoverResourceBlocksList', 
+               'Get-OCICapacitymanagementOccmCapacityMoveRequest', 
+               'Get-OCICapacitymanagementOccmCapacityMoveRequestsList', 
+               'Get-OCICapacitymanagementOccmCustomerGroupConfig', 
                'Get-OCICapacitymanagementOccmDemandSignal', 
                'Get-OCICapacitymanagementOccmDemandSignalCatalogResourcesList', 
                'Get-OCICapacitymanagementOccmDemandSignalDeliveriesList', 
+               'Get-OCICapacitymanagementOccmDemandSignalDeliveryFulfillment', 
+               'Get-OCICapacitymanagementOccmDemandSignalDeliveryFulfillmentsList', 
+               'Get-OCICapacitymanagementOccmDemandSignalDeliveryHoldingAvailabilitiesList', 
+               'Get-OCICapacitymanagementOccmDemandSignalDeliveryResourcesList', 
                'Get-OCICapacitymanagementOccmDemandSignalItem', 
+               'Get-OCICapacitymanagementOccmDemandSignalItemFulfillment', 
+               'Get-OCICapacitymanagementOccmDemandSignalItemFulfillmentsList', 
                'Get-OCICapacitymanagementOccmDemandSignalItemsList', 
+               'Get-OCICapacitymanagementOccmDemandSignalNotificationConf', 
+               'Get-OCICapacitymanagementOccmDemandSignalNotificationConfsList', 
                'Get-OCICapacitymanagementOccmDemandSignalsList', 
                'Get-OCICapacitymanagementOccOverviewsList', 
                'Invoke-OCICapacitymanagementBulkCreateOccmDemandSignalItem', 
-               'Invoke-OCICapacitymanagementPatchInternalOccCapacityRequest', 
                'Invoke-OCICapacitymanagementPatchOccCapacityRequest', 
                'Invoke-OCICapacitymanagementPublishOccAvailabilityCatalog', 
-               'New-OCICapacitymanagementInternalOccmDemandSignalDelivery', 
+               'Invoke-OCICapacitymanagementRequestOccmCapacityMove', 
+               'Invoke-OCICapacitymanagementSendTestNotification', 
                'New-OCICapacitymanagementOccAvailabilityCatalog', 
                'New-OCICapacitymanagementOccCapacityRequest', 
                'New-OCICapacitymanagementOccCustomer', 
                'New-OCICapacitymanagementOccCustomerGroup', 
                'New-OCICapacitymanagementOccmDemandSignal', 
                'New-OCICapacitymanagementOccmDemandSignalItem', 
-               'Remove-OCICapacitymanagementInternalOccmDemandSignalDelivery', 
+               'New-OCICapacitymanagementOccmDemandSignalNotificationConf', 
                'Remove-OCICapacitymanagementOccAvailabilityCatalog', 
                'Remove-OCICapacitymanagementOccCapacityRequest', 
                'Remove-OCICapacitymanagementOccCustomer', 
                'Remove-OCICapacitymanagementOccCustomerGroup', 
                'Remove-OCICapacitymanagementOccmDemandSignal', 
                'Remove-OCICapacitymanagementOccmDemandSignalItem', 
-               'Update-OCICapacitymanagementInternalOccCapacityRequest', 
-               'Update-OCICapacitymanagementInternalOccmDemandSignal', 
-               'Update-OCICapacitymanagementInternalOccmDemandSignalDelivery', 
+               'Remove-OCICapacitymanagementOccmDemandSignalNotificationConf', 
                'Update-OCICapacitymanagementOccAvailabilityCatalog', 
                'Update-OCICapacitymanagementOccCapacityRequest', 
                'Update-OCICapacitymanagementOccCustomer', 
                'Update-OCICapacitymanagementOccCustomerGroup', 
                'Update-OCICapacitymanagementOccmDemandSignal', 
-               'Update-OCICapacitymanagementOccmDemandSignalItem'
+               'Update-OCICapacitymanagementOccmDemandSignalItem', 
+               'Update-OCICapacitymanagementOccmDemandSignalNotificationConf'
 
 # Variables to export from this module
 VariablesToExport = '*'

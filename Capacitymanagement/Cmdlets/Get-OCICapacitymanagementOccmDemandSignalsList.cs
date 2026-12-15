@@ -27,7 +27,7 @@ namespace Oci.CapacitymanagementService.Cmdlets
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"A query parameter to filter the list of demand signals based on it's OCID.")]
         public string Id { get; set; }
 
-        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"A query parameter to filter the list of demand signals based on its state.")]
+        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"Optional query parameter to filter the list of demand signals based on its state. If not provided, list results are not filtered by lifecycleDetails.")]
         public string LifecycleDetails { get; set; }
 
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"A filter to return only the resources that match the entire display name. The match is not case sensitive.")]
