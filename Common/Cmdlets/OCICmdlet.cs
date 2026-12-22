@@ -393,6 +393,10 @@ namespace Oci.PSModules.Common.Cmdlets
                         }
                         return new InstancePrincipalsAuthenticationDetailsProvider();
 
+                    case AuthenticationType.ResourcePrincipal:
+                        WriteDebug($"Authentication Type: {AuthenticationType.ResourcePrincipal}");
+                        return ResourcePrincipalAuthenticationDetailsProvider.GetProvider();
+
                     case AuthenticationType.SessionToken:
                         WriteDebug($"Authentication Type: {AuthenticationType.SessionToken}");
                         if (profile != null)

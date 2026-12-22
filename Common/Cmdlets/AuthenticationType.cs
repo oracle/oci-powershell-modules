@@ -8,6 +8,7 @@ namespace Oci.PSModules.Common.Cmdlets
     {
         ApiKey,
         InstancePrincipal,
-        SessionToken
+        SessionToken,
+        ResourcePrincipal
     }
 }
