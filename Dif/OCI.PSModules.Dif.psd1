@@ -11,7 +11,7 @@
 RootModule = 'assemblies/OCI.PSModules.Dif.dll'
 
 # Version number of this module.
-ModuleVersion = '152.0.0'
+ModuleVersion = '153.0.0'
 
 # Supported PSEditions
 CompatiblePSEditions = 'Core'
@@ -50,7 +50,7 @@ PowerShellVersion = '6.0'
 # ProcessorArchitecture = ''
 
 # Modules that must be imported into the global environment prior to importing this module
-RequiredModules = @(@{ModuleName = 'OCI.PSModules.Common'; GUID = 'b3061a0d-375b-4099-ae76-f92fb3cdcdae'; RequiredVersion = '152.0.0'; })
+RequiredModules = @(@{ModuleName = 'OCI.PSModules.Common'; GUID = 'b3061a0d-375b-4099-ae76-f92fb3cdcdae'; RequiredVersion = '153.0.0'; })
 
 # Assemblies that must be loaded prior to importing this module
 RequiredAssemblies = 'assemblies/OCI.DotNetSDK.Dif.dll'
@@ -74,9 +74,9 @@ FunctionsToExport = '*'
 CmdletsToExport = 'Add-OCIDifService', 'Get-OCIDifStack', 'Get-OCIDifStacksList', 
                'Get-OCIDifWorkRequest', 'Get-OCIDifWorkRequestErrorsList', 
                'Get-OCIDifWorkRequestLogsList', 'Get-OCIDifWorkRequestsList', 
-               'Invoke-OCIDifDeployArtifacts', 'Move-OCIDifStackCompartment', 
-               'New-OCIDifStack', 'Remove-OCIDifStack', 'Stop-OCIDifWorkRequest', 
-               'Update-OCIDifStack'
+               'Invoke-OCIDifDeployArtifacts', 'Invoke-OCIDifRetryStack', 
+               'Move-OCIDifStackCompartment', 'New-OCIDifStack', 
+               'Remove-OCIDifStack', 'Stop-OCIDifWorkRequest', 'Update-OCIDifStack'
 
 # Variables to export from this module
 VariablesToExport = '*'

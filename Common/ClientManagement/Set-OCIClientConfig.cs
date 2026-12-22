@@ -202,7 +202,7 @@ namespace Oci.PSModules.Common.Cmdlets.ClientManagement
                 {
                     keyPair = new FileKeySupplier(pvtKeyPath, null).GetKeyPair();
                 }
-                catch (PasswordException)
+                catch (Org.BouncyCastle.OpenSsl.PasswordException)
                 {
                     SecureString pass = util.PromptPassPhrase(PASS_PHRASE_PROMPT);
                     passKey = KeyUtils.ConvertToUnsecureString(pass);

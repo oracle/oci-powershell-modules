@@ -3,18 +3,18 @@ function GenerateModuleAssemblies {
         [Parameter(Mandatory = $true)]
         [string]$ModuleName
     )
-    Push-Location
-    Set-Location $PSScriptRoot/../$ModuleName
-    dotnet publish -o assemblies
-    Pop-Location
+    Push-Location "$PSScriptRoot/../$ModuleName" -ErrorAction Stop
+    try {
+        dotnet publish -o assemblies
+        if ($LASTEXITCODE -ne 0) { throw "Failed to publish $ModuleName for Pester." }
+    } finally {
+        Pop-Location
+    }
 }
 
-function GetRootCompartmentId {
-    if ([string]::IsNullOrEmpty($env:ConfigFile)) {
-        Throw "Config file cannot be null. Plese set env:ConfigFile variable before running the tests"
+function GetTestCompartmentId {
+    if ($env:PS_TEST_COMPARTMENT_OCID) {
+        return $env:PS_TEST_COMPARTMENT_OCID
     }
-    # Fetch compartment id from the config file.
-    $ConfigFile = [Oci.Common.ConfigFileReader]::Parse($env:ConfigFile, "DEFAULT")
-    $CompartmentId = $ConfigFile.GetValue("tenancy")
-    Write-Output $CompartmentId
+    return $env:PS_TEST_TENANCY_OCID
 }

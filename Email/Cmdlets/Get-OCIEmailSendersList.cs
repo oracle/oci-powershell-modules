@@ -27,6 +27,9 @@ namespace Oci.EmailService.Cmdlets
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The request ID for tracing from the system")]
         public string OpcRequestId { get; set; }
 
+        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"A filter to only return resources that match the given email domain resource exactly.")]
+        public string EmailDomainId { get; set; }
+
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The current state of a sender.")]
         public System.Nullable<Oci.EmailService.Models.Sender.LifecycleStateEnum> LifecycleState { get; set; }
 
@@ -65,6 +68,7 @@ namespace Oci.EmailService.Cmdlets
                 {
                     CompartmentId = CompartmentId,
                     OpcRequestId = OpcRequestId,
+                    EmailDomainId = EmailDomainId,
                     LifecycleState = LifecycleState,
                     Domain = Domain,
                     EmailAddress = EmailAddress,

@@ -33,7 +33,7 @@ namespace Oci.NetworkfirewallService.Cmdlets
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The sort order to use, either 'ASC' or 'DESC'.")]
         public System.Nullable<Oci.NetworkfirewallService.Models.SortOrder> SortOrder { get; set; }
 
-        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The field to sort by. Only one sort order may be provided. Default order for timeCreated is descending. Default order for displayName is ascending.")]
+        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The field to sort by. For CUSTOM, omitting sortBy uses timeCreated, with descending order by default. For PREDEFINED, only displayName is supported and is used when sortBy is omitted, with ascending order by default. Sorting by displayName uses ascending order by default for either list type.")]
         public System.Nullable<Oci.NetworkfirewallService.Requests.ListUrlListsRequest.SortByEnum> SortBy { get; set; }
 
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The client request ID for tracing.")]
@@ -41,6 +41,9 @@ namespace Oci.NetworkfirewallService.Cmdlets
 
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"A filter to return only resources that match the entire display name given.")]
         public string DisplayName { get; set; }
+
+        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"The type of entries to return. CUSTOM returns customer-managed URL lists in the policy. PREDEFINED returns the currently active, read-only predefined URL category catalog in the context of the policy. Omitting this parameter retains the existing custom URL list behavior.")]
+        public System.Nullable<Oci.NetworkfirewallService.Models.UrlListType> UrlListType { get; set; }
 
         [Parameter(Mandatory = true, ValueFromPipelineByPropertyName = true, HelpMessage = @"Fetches all pages of results.", ParameterSetName = AllPageSet)]
         public SwitchParameter All { get; set; }
@@ -60,7 +63,8 @@ namespace Oci.NetworkfirewallService.Cmdlets
                     SortOrder = SortOrder,
                     SortBy = SortBy,
                     OpcRequestId = OpcRequestId,
-                    DisplayName = DisplayName
+                    DisplayName = DisplayName,
+                    UrlListType = UrlListType
                 };
                 IEnumerable<ListUrlListsResponse> responses = GetRequestDelegate().Invoke(request);
                 foreach (var item in responses)
