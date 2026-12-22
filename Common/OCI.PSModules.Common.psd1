@@ -11,7 +11,7 @@
 RootModule = 'assemblies/OCI.PSModules.Common.dll'
 
 # Version number of this module.
-ModuleVersion = '152.0.0'
+ModuleVersion = '153.0.0'
 
 # Supported PSEditions
 CompatiblePSEditions = 'Core'
@@ -54,7 +54,7 @@ PowerShellVersion = '6.0'
 
 # Assemblies that must be loaded prior to importing this module
 RequiredAssemblies = 'assemblies/OCI.DotNetSDK.Common.dll', 
-               'assemblies/BouncyCastle.Crypto.dll', 'assemblies/NLog.dll', 
+               'assemblies/BouncyCastle.Cryptography.dll', 'assemblies/NLog.dll', 
                'assemblies/Polly.dll'
 
 # Script files (.ps1) that are run in the caller's environment prior to importing this module.

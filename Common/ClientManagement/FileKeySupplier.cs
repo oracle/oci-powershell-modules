@@ -39,9 +39,9 @@ namespace Oci.PSModules.Common.Cmdlets.ClientManagement
                 {
                     throw new InvalidCipherTextException("Incorrect passphrase for private key");
                 }
-                catch (PasswordException)
+                catch (Org.BouncyCastle.OpenSsl.PasswordException)
                 {
-                    throw new PasswordException("Private key is encrypted with a pass phrase. Please provide passphrase in the config");
+                    throw new Org.BouncyCastle.OpenSsl.PasswordException("Private key is encrypted with a pass phrase. Please provide passphrase in the config");
                 }
                 catch (InvalidKeyException)
                 {

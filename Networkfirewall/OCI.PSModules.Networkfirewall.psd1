@@ -11,7 +11,7 @@
 RootModule = 'assemblies/OCI.PSModules.Networkfirewall.dll'
 
 # Version number of this module.
-ModuleVersion = '152.0.0'
+ModuleVersion = '153.0.0'
 
 # Supported PSEditions
 CompatiblePSEditions = 'Core'
@@ -50,7 +50,7 @@ PowerShellVersion = '6.0'
 # ProcessorArchitecture = ''
 
 # Modules that must be imported into the global environment prior to importing this module
-RequiredModules = @(@{ModuleName = 'OCI.PSModules.Common'; GUID = 'b3061a0d-375b-4099-ae76-f92fb3cdcdae'; RequiredVersion = '152.0.0'; })
+RequiredModules = @(@{ModuleName = 'OCI.PSModules.Common'; GUID = 'b3061a0d-375b-4099-ae76-f92fb3cdcdae'; RequiredVersion = '153.0.0'; })
 
 # Assemblies that must be loaded prior to importing this module
 RequiredAssemblies = 'assemblies/OCI.DotNetSDK.Networkfirewall.dll'
@@ -96,6 +96,8 @@ CmdletsToExport = 'Get-OCINetworkfirewall', 'Get-OCINetworkfirewallAddressList',
                'Get-OCINetworkfirewallServicesList', 'Get-OCINetworkfirewallsList', 
                'Get-OCINetworkfirewallTunnelInspectionRule', 
                'Get-OCINetworkfirewallTunnelInspectionRulesList', 
+               'Get-OCINetworkfirewallUrlFilteringProfile', 
+               'Get-OCINetworkfirewallUrlFilteringProfilesList', 
                'Get-OCINetworkfirewallUrlList', 
                'Get-OCINetworkfirewallUrlListsList', 
                'Get-OCINetworkfirewallWorkRequest', 
@@ -114,6 +116,7 @@ CmdletsToExport = 'Get-OCINetworkfirewall', 'Get-OCINetworkfirewallAddressList',
                'Invoke-OCINetworkfirewallBulkUploadServiceLists', 
                'Invoke-OCINetworkfirewallBulkUploadServices', 
                'Invoke-OCINetworkfirewallBulkUploadTunnelInspectionRules', 
+               'Invoke-OCINetworkfirewallBulkUploadUrlFilteringProfiles', 
                'Invoke-OCINetworkfirewallBulkUploadUrlLists', 
                'Invoke-OCINetworkfirewallCloneNetworkFirewallPolicy', 
                'Invoke-OCINetworkfirewallMigrateNetworkFirewallPolicy', 
@@ -130,6 +133,7 @@ CmdletsToExport = 'Get-OCINetworkfirewall', 'Get-OCINetworkfirewallAddressList',
                'New-OCINetworkfirewallService', 
                'New-OCINetworkfirewallServiceList', 
                'New-OCINetworkfirewallTunnelInspectionRule', 
+               'New-OCINetworkfirewallUrlFilteringProfile', 
                'New-OCINetworkfirewallUrlList', 'Remove-OCINetworkfirewall', 
                'Remove-OCINetworkfirewallAddressList', 
                'Remove-OCINetworkfirewallApplication', 
@@ -143,6 +147,7 @@ CmdletsToExport = 'Get-OCINetworkfirewall', 'Get-OCINetworkfirewallAddressList',
                'Remove-OCINetworkfirewallService', 
                'Remove-OCINetworkfirewallServiceList', 
                'Remove-OCINetworkfirewallTunnelInspectionRule', 
+               'Remove-OCINetworkfirewallUrlFilteringProfile', 
                'Remove-OCINetworkfirewallUrlList', 
                'Stop-OCINetworkfirewallWorkRequest', 'Update-OCINetworkfirewall', 
                'Update-OCINetworkfirewallAddressList', 
@@ -157,6 +162,7 @@ CmdletsToExport = 'Get-OCINetworkfirewall', 'Get-OCINetworkfirewallAddressList',
                'Update-OCINetworkfirewallService', 
                'Update-OCINetworkfirewallServiceList', 
                'Update-OCINetworkfirewallTunnelInspectionRule', 
+               'Update-OCINetworkfirewallUrlFilteringProfile', 
                'Update-OCINetworkfirewallUrlList'
 
 # Variables to export from this module

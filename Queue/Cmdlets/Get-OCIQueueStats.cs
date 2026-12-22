@@ -28,7 +28,7 @@ namespace Oci.QueueService.Cmdlets
         [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"Id to specify channel.")]
         public string ChannelId { get; set; }
 
-        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"Optional parameter to specify a consumer group.")]
+        [Parameter(Mandatory = false, ValueFromPipelineByPropertyName = true, HelpMessage = @"Optional parameter to specify a consumer group. FIFO queues do not support consumer groups. Supplying this parameter for a FIFO queue is invalid.")]
         public string ConsumerGroupId { get; set; }
 
         protected override void ProcessRecord()

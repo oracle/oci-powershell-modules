@@ -5,8 +5,9 @@ BeforeAll {
     Import-Module $PSScriptRoot/../Common/OCI.PSModules.Common.psd1
     Import-Module $PSScriptRoot/../Identity/OCI.PSModules.Identity.psd1
     Import-Module $PSScriptRoot/../Audit/OCI.PSModules.Audit.psd1
-    $CompartmentId = GetRootCompartmentId
-    $ConfigFileLocation = $env:ConfigFile
+    $TenancyId = $env:PS_TEST_TENANCY_OCID
+    $CompartmentId = GetTestCompartmentId
+    $TestAuth = @{ AuthType = "ResourcePrincipal"; Region = $env:PS_TEST_REGION }
     $startTime = Get-Date (Get-Date).AddDays(-7) -UFormat "%Y-%m-%dT00:00:00Z"
     $startTimeAll = Get-Date (Get-Date).AddMinutes(-10) -UFormat "%Y-%m-%dT%R:00Z"
     $endTime = Get-Date -UFormat "%Y-%m-%dT%R:00Z"
@@ -20,7 +21,7 @@ Describe "TestPagination" {
     }
   
     It "OpcNextPage is Null or Empty" {
-        $resp = Get-OCIIdentityUsersList -CompartmentId $CompartmentId -All -ConfigFile $ConfigFileLocation -FullResponse
+        $resp = Get-OCIIdentityUsersList -CompartmentId $TenancyId -All @TestAuth -FullResponse
         $resp.OpcNextPage | Should -BeNullOrEmpty
 
         $script:TotalItemCount = $resp.Items.Count
@@ -28,7 +29,7 @@ Describe "TestPagination" {
   
     Context "Pagination with Limit 1" {
         It "Should return OPCNextPage" {
-            $script:resp = Get-OCIIdentityUsersList -CompartmentId $CompartmentId -Limit 1 -ConfigFile $ConfigFileLocation -FullResponse
+            $script:resp = Get-OCIIdentityUsersList -CompartmentId $TenancyId -Limit 1 @TestAuth -FullResponse
             $script:resp.OpcNextPage | Should -Not -BeNullOrEmpty
         }
       
@@ -39,24 +40,24 @@ Describe "TestPagination" {
 
     It "Verify all pages are returned" {
         $NextPage = $script:resp.OpcNextPage
-        $resp = Get-OCIIdentityUsersList -CompartmentId $CompartmentId -Page $NextPage -All -ConfigFile $ConfigFileLocation -FullResponse
+        $resp = Get-OCIIdentityUsersList -CompartmentId $TenancyId -Page $NextPage -All @TestAuth -FullResponse
         $resp.Items.Count + 1 | Should -BeExactly $script:TotalItemCount
     }
 
     Context "Suppression warning message" {
         It "Verify warning printing to warning stream" {
             $WarningMessage = "This operation supports pagination and not all resources were returned. Re-run using the -All option to auto paginate and list all resources."
-            Get-OCIAuditEventsList -CompartmentId $CompartmentId -ConfigFile $ConfigFileLocation -StartTime $startTime -EndTime $endTime -WarningVariable CapturedWarning 3> $null
+            Get-OCIAuditEventsList -CompartmentId $CompartmentId @TestAuth -StartTime $startTime -EndTime $endTime -WarningVariable CapturedWarning 3> $null
             $CapturedWarning | Should -Be $WarningMessage
         }
 
         It "Should not print warning with -All" {
-            Get-OCIAuditEventsList  -All -CompartmentId $CompartmentId -ConfigFile $ConfigFileLocation -StartTime $startTimeAll -EndTime $endTime -WarningVariable CapturedWarning
+            Get-OCIAuditEventsList  -All -CompartmentId $CompartmentId @TestAuth -StartTime $startTimeAll -EndTime $endTime -WarningVariable CapturedWarning
             $CapturedWarning | Should -Be $null
         }
 
         It "Should not print warning with -Limit" {
-            Get-OCIIdentityUsersList -Limit 1 -CompartmentId $CompartmentId -ConfigFile $ConfigFileLocation -WarningVariable CapturedWarning
+            Get-OCIIdentityUsersList -Limit 1 -CompartmentId $TenancyId @TestAuth -WarningVariable CapturedWarning
             $CapturedWarning | Should -Be $null
         }
     }
